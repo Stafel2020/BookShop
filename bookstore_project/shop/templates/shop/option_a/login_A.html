@@ -1,0 +1,17 @@
+{% extends 'shop/option_a.html' %}
+
+{% block page_name %}catalog{% endblock %}
+
+{% block content %}
+
+<body data-page="catalog"></body>
+<div style="background:#ff66cc; border:5px dotted blue; padding:15px;">
+    <h1 style="text-align:center;">ВХОД В УЖАСНЫЙ МАГАЗИН</h1>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" style="background:black; color:lime;">ВОЙТИ</button>
+    </form>
+    <p><a href="{% url 'register' %}">ЗАРЕГИСТРИРОВАТЬСЯ</a></p>
+</div>
+{% endblock %}

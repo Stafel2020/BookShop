@@ -1,0 +1,16 @@
+{% extends 'shop/option_b.html' %}
+
+{% block page_name %}catalog{% endblock %}
+
+{% block content %}
+<body data-page="catalog"></body>
+<div class="container mt-5">
+    <h2>Оцените удобство интерфейса</h2>
+    <p>Пожалуйста, ответьте на 10 вопросов, выбрав один из вариантов от 1 (полностью не согласен) до 5 (полностью согласен).</p>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn btn-primary">Отправить оценку</button>
+    </form>
+</div>
+{% endblock %}

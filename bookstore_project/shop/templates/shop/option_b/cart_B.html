@@ -1,0 +1,47 @@
+{% extends 'shop/option_b.html' %}
+
+{% block page_name %}catalog{% endblock %}
+
+{% block content %}
+<body data-page="catalog"></body>
+<div class="card">
+    <div class="card-header">
+        <h3>Ваша корзина</h3>
+    </div>
+    <div class="card-body">
+        {% if cart_items %}
+            <table class="table table-striped">
+                <thead>
+                    <tr><th>Книга</th><th>Количество</th><th>Цена</th><th>Сумма</th><th>Действие</th></tr>
+                </thead>
+                <tbody>
+                {% for item in cart_items %}
+                    <tr>
+                        <td>{{ item.book.title }}</td>
+                        <td>
+                            <form method="post" action="{% url 'update_cart' item.id %}" style="display:inline;">
+                                {% csrf_token %}
+                                <input type="number" name="quantity" value="{{ item.quantity }}" min="1" style="width:70px;">
+                                <button type="submit" class="btn btn-sm btn-secondary">Обновить</button>
+                            </form>
+                        </td>
+                        <td>{{ item.book.price }} ₽</td>
+                        <td>{{ item.total_price }} ₽</td>
+                        <td><a href="{% url 'remove_from_cart' item.id %}" class="btn btn-sm btn-danger">Удалить</a></td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+                <tfoot>
+                    <tr><td colspan="3"><strong>Итого</strong></td><td><strong>{{ total }} ₽</strong></td><td></td></tr>
+                </tfoot>
+            </table>
+            <div class="text-end">
+                <a href="{% url 'catalog' %}" class="btn btn-secondary">Продолжить покупки</a>
+                <a href="{% url 'checkout' %}" class="btn btn-success">Оформить заказ</a>
+            </div>
+        {% else %}
+            <p>Корзина пуста. <a href="{% url 'catalog' %}">Перейти в каталог</a></p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

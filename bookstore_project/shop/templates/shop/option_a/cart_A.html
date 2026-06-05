@@ -1,0 +1,36 @@
+{% extends 'shop/option_a.html' %}
+
+{% block page_name %}catalog{% endblock %}
+
+{% block content %}
+
+
+<body data-page="catalog"></body>
+<h2 style="color:brown;">ТВОЯ КОРЗИНА</h2>
+{% if cart_items %}
+    <table border="1" cellpadding="5" style="background:#fff; color:black; width:100%;">
+        <tr bgcolor="yellow"><th>Книга</th><th>Кол-во</th><th>Цена</th><th>Сумма</th><th>Действие</th></tr>
+        {% for item in cart_items %}
+        <tr>
+            <td>{{ item.book.title }}</td>
+            <td>
+                <form method="post" action="{% url 'update_cart' item.id %}">
+                    {% csrf_token %}
+                    <input type="number" name="quantity" value="{{ item.quantity }}" min="1" style="width:50px;">
+                    <button type="submit">OK</button>
+                </form>
+            </td>
+            <td>{{ item.book.price }} ₽</td>
+            <td>{{ item.total_price }} ₽</td>
+            <td><a href="{% url 'remove_from_cart' item.id %}">[X]</a></td>
+        </tr>
+        {% endfor %}
+        <tr><td colspan="3"><b>ИТОГО:</b></td><td>{{ total }} ₽</td><td></td></tr>
+    </table>
+    <div style="margin-top:20px;">
+        <a href="{% url 'catalog' %}">ЕЩЁ КНИГ</a> | <a href="{% url 'checkout' %}">ЗАКАЗАТЬ</a>
+    </div>
+{% else %}
+    <p>КОРЗИНА ПУСТА. <a href="{% url 'catalog' %}">КУПИТЬ КНИГИ</a></p>
+{% endif %}
+{% endblock %}

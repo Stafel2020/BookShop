@@ -1,0 +1,35 @@
+{% extends 'shop/option_a.html' %}
+
+{% block page_name %}catalog{% endblock %}
+
+{% block content %}
+
+<body data-page="catalog"></body>
+<h2>ОФОРМЛЕНИЕ ЗАКАЗА (НЕ ЗАБУДЬТЕ ОШИБКИ)</h2>
+<form method="post">
+    {% csrf_token %}
+    <div style="background:lightgray; margin:10px; padding:10px;">
+        <label>ТЕЛЕФОН (ОБЯЗАТЕЛЬНО НЕПРАВИЛЬНО):</label><br>
+        <input type="text" name="phone" id="phone" style="width:100%; background:yellow;" placeholder="введите что угодно">
+    </div>
+    <div style="background:lightblue; margin:10px; padding:10px;">
+        <label>АДРЕС (КУДА ДОСТАВИТЬ?):</label><br>
+        {{ form.address }}
+    </div>
+    <div style="background:lightgreen; margin:10px; padding:10px;">
+        <label>ОПЛАТА:</label><br>
+        {% for radio in form.payment_method %}
+            {{ radio.tag }} {{ radio.choice_label }}<br>
+        {% endfor %}
+    </div>
+    <button type="submit" style="background:red; color:white; font-size:2em;">ЗАКАЗАТЬ</button>
+</form>
+<hr>
+<h3>ТОВАРЫ В ЗАКАЗЕ:</h3>
+<ul>
+{% for item in cart.items.all %}
+    <li>{{ item.book.title }} x {{ item.quantity }} = {{ item.total_price }} руб.</li>
+{% endfor %}
+</ul>
+<p><b>ИТОГО: {{ total }} руб.</b></p>
+{% endblock %}

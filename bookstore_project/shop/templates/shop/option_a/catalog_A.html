@@ -1,0 +1,20 @@
+{% extends 'shop/option_a.html' %}
+
+{% block page_name %}catalog{% endblock %}
+
+{% block content %}
+
+<body data-page="catalog"></body>
+<h1 style="color:purple;">КНИГИ (ИТ)</h1>
+<ul>
+    {% for book in books %}
+    <li style="border:3px solid black; margin:10px; padding:5px; background:white;">
+        <h3>{{ book.title }}</h3>
+        <i>{{ book.author }}</i>
+        <p>{{ book.description }}</p>
+        <span>Цена: {{ book.price }} руб.</span><br>
+        <a href="{% url 'add_to_cart' book.id %}">[ДОБАВИТЬ В КОРЗИНУ]</a>
+    </li>
+    {% endfor %}
+</ul>
+{% endblock %}
